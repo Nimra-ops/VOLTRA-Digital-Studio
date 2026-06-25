@@ -13,6 +13,8 @@
         rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Shared Utilities -->
+    <link rel="stylesheet" href="css/utilities.css">
     <style>
         :root {
             --bg: #0a0a0a;
@@ -134,25 +136,7 @@
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(240,236,230,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
 
-        .btn-nav {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            padding: 0.55rem 1.5rem;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-nav:hover {
-            background: #e85a28;
-            color: #fff;
-            box-shadow: 0 0 25px var(--accent-glow);
-            transform: translateY(-2px);
-        }
+        /* .btn-nav replaced by .btn-accent--sm in css/utilities.css */
 
         /* Hero */
         .hero {
@@ -325,48 +309,8 @@
             }
         }
 
-        .btn-primary-custom {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            padding: 0.85rem 2rem;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary-custom:hover {
-            background: #e85a28;
-            color: #fff;
-            box-shadow: 0 0 35px var(--accent-glow);
-            transform: translateY(-3px);
-        }
-
-        .btn-outline-custom {
-            background: transparent;
-            color: var(--fg);
-            border: 1px solid var(--border);
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding: 0.85rem 2rem;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-outline-custom:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-3px);
-        }
+        /* .btn-primary-custom and .btn-outline-custom replaced by
+           .btn-accent--md and .btn-outline in css/utilities.css */
 
         /* Hero visual */
         .hero-visual {
@@ -473,40 +417,10 @@
             letter-spacing: 1px;
         }
 
-        /* Section shared */
+        /* Section shared — .section-label, .section-title, .section-desc
+           now defined in css/utilities.css */
         section {
             padding: 6rem 0;
-        }
-
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .section-label::before {
-            content: '';
-            width: 24px;
-            height: 2px;
-            background: var(--accent);
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            letter-spacing: -1px;
-            margin-bottom: 1rem;
-        }
-
-        .section-desc {
-            color: var(--muted);
-            font-size: 1.05rem;
-            max-width: 560px;
         }
 
         /* Services */
@@ -514,11 +428,8 @@
             background: var(--bg);
         }
 
+        /* .service-card uses .card-base from css/utilities.css */
         .service-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
             height: 100%;
             transition: all 0.4s ease;
             position: relative;
@@ -548,19 +459,9 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
         }
 
+        /* .service-icon uses .icon-box--lg from css/utilities.css */
         .service-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: var(--accent);
             margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
         }
 
         .service-card:hover .service-icon {
@@ -734,18 +635,9 @@
             background: var(--surface);
         }
 
+        /* .testimonial-card uses .card-base .card-base--hoverable from css/utilities.css */
         .testimonial-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
             height: 100%;
-            transition: all 0.3s ease;
-        }
-
-        .testimonial-card:hover {
-            border-color: rgba(255, 107, 53, 0.2);
-            transform: translateY(-4px);
         }
 
         .testimonial-stars {
@@ -906,18 +798,9 @@
             transform: translateX(4px);
         }
 
+        /* .contact-info-icon uses .icon-box--md from css/utilities.css */
         .contact-info-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            font-size: 0.9rem;
-            flex-shrink: 0;
         }
 
         .contact-info-label {
@@ -1022,27 +905,7 @@
             gap: 0.6rem;
         }
 
-        .footer-social a {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .footer-social a:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-            transform: translateY(-3px);
-        }
+        /* .footer-social a uses .icon-box--social from css/utilities.css */
 
         .footer-bottom {
             border-top: 1px solid var(--border);
@@ -1083,17 +946,12 @@
             transform: translateX(0);
         }
 
+        /* .toast-icon uses .icon-box--sm from css/utilities.css */
         .custom-toast .toast-icon {
-            width: 32px;
-            height: 32px;
             border-radius: 50%;
             background: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-color: var(--accent);
             color: #fff;
-            font-size: 0.8rem;
-            flex-shrink: 0;
         }
 
         .custom-toast .toast-text {
@@ -1101,17 +959,7 @@
             font-weight: 500;
         }
 
-        /* Scroll reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        /* .reveal and .reveal.visible now in css/utilities.css */
 
         /* Back to top */
         .back-to-top {
@@ -1212,7 +1060,7 @@
                     <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
                     <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
                 </ul>
-                <a href="#contact" class="btn btn-nav">Get in Touch</a>
+                <a href="#contact" class="btn btn-accent btn-accent--sm">Get in Touch</a>
             </div>
         </div>
     </nav>
@@ -1242,10 +1090,10 @@
                         and engineering — unified under one roof.
                     </p>
                     <div class="hero-actions">
-                        <a href="#portfolio" class="btn-primary-custom">
+                        <a href="#portfolio" class="btn-accent btn-accent--md">
                             View Our Work <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a href="#process" class="btn-outline-custom">
+                        <a href="#process" class="btn-outline">
                             How We Work <i class="fa-solid fa-play"></i>
                         </a>
                     </div>
@@ -1324,8 +1172,8 @@
             </div>
             <div class="row g-4">
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="service-card card-base">
+                        <div class="service-icon icon-box icon-box--lg"><i class="fa-solid fa-pen-nib"></i></div>
                         <h4>Brand Identity</h4>
                         <p>Strategic branding that captures your essence — from logo systems and visual language to tone
                             of voice and brand guidelines.</p>
@@ -1333,8 +1181,8 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="service-card card-base">
+                        <div class="service-icon icon-box icon-box--lg"><i class="fa-solid fa-layer-group"></i></div>
                         <h4>UI/UX Design</h4>
                         <p>User-centered design that balances aesthetics with usability. Research-driven interfaces that
                             convert and delight.</p>
@@ -1342,8 +1190,8 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="service-card card-base">
+                        <div class="service-icon icon-box icon-box--lg"><i class="fa-solid fa-code"></i></div>
                         <h4>Web Development</h4>
                         <p>High-performance websites and web apps built with modern stacks. Responsive, accessible, and
                             optimized for speed.</p>
@@ -1351,8 +1199,8 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="service-card card-base">
+                        <div class="service-icon icon-box icon-box--lg"><i class="fa-solid fa-mobile-screen"></i></div>
                         <h4>Mobile Apps</h4>
                         <p>Native and cross-platform mobile experiences designed for engagement, retention, and seamless
                             performance.</p>
@@ -1360,8 +1208,8 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="service-card card-base">
+                        <div class="service-icon icon-box icon-box--lg"><i class="fa-solid fa-chart-line"></i></div>
                         <h4>Growth Strategy</h4>
                         <p>Data-driven marketing, SEO, and conversion optimization to ensure your product reaches the
                             right audience at scale.</p>
@@ -1369,8 +1217,8 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="fa-solid fa-cube"></i></div>
+                    <div class="service-card card-base">
+                        <div class="service-icon icon-box icon-box--lg"><i class="fa-solid fa-cube"></i></div>
                         <h4>3D & Motion</h4>
                         <p>Immersive 3D visuals and motion design that bring interfaces and campaigns to life with
                             cinematic quality.</p>
@@ -1463,7 +1311,7 @@
                     <h2 class="section-title">From Vision to Reality</h2>
                     <p class="section-desc mb-4">A proven four-phase framework that eliminates guesswork and delivers
                         predictable, exceptional results.</p>
-                    <a href="#contact" class="btn-primary-custom">
+                    <a href="#contact" class="btn-accent btn-accent--md">
                         Start a Project <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -1506,7 +1354,7 @@
             </div>
             <div class="row g-4">
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="testimonial-card">
+                    <div class="testimonial-card card-base card-base--hoverable">
                         <div class="testimonial-stars">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                 class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
@@ -1525,7 +1373,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="testimonial-card">
+                    <div class="testimonial-card card-base card-base--hoverable">
                         <div class="testimonial-stars">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                 class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
@@ -1544,7 +1392,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
-                    <div class="testimonial-card">
+                    <div class="testimonial-card card-base card-base--hoverable">
                         <div class="testimonial-stars">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
                                 class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
@@ -1575,7 +1423,7 @@
                 </h2>
                 <p class="cta-desc">Let's turn your vision into a digital product that moves the needle. Free
                     consultation, no commitment.</p>
-                <a href="#contact" class="btn-primary-custom" style="font-size:1rem; padding:1rem 2.5rem;">
+                <a href="#contact" class="btn-accent btn-accent--lg">
                     Schedule a Call <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
@@ -1593,28 +1441,28 @@
                         tailored proposal.</p>
 
                     <div class="contact-info-card">
-                        <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-info-icon icon-box icon-box--md"><i class="fa-solid fa-envelope"></i></div>
                         <div>
                             <div class="contact-info-label">Email</div>
                             <div class="contact-info-value">hello@voltra.studio</div>
                         </div>
                     </div>
                     <div class="contact-info-card">
-                        <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-info-icon icon-box icon-box--md"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <div class="contact-info-label">Phone</div>
                             <div class="contact-info-value">+1 (415) 987-6543</div>
                         </div>
                     </div>
                     <div class="contact-info-card">
-                        <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-info-icon icon-box icon-box--md"><i class="fa-solid fa-location-dot"></i></div>
                         <div>
                             <div class="contact-info-label">Office</div>
                             <div class="contact-info-value">San Francisco, CA</div>
                         </div>
                     </div>
                     <div class="contact-info-card">
-                        <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="contact-info-icon icon-box icon-box--md"><i class="fa-solid fa-clock"></i></div>
                         <div>
                             <div class="contact-info-label">Working Hours</div>
                             <div class="contact-info-value">Mon – Fri, 9am – 6pm PST</div>
@@ -1667,7 +1515,7 @@
                                     required></textarea>
                             </div>
                             <div class="col-12">
-                                <button type="submit" class="btn-primary-custom"
+                                <button type="submit" class="btn-accent btn-accent--md"
                                     style="width:100%; justify-content:center;">
                                     Send Message <i class="fa-solid fa-paper-plane"></i>
                                 </button>
@@ -1688,11 +1536,11 @@
                     <p class="footer-desc">A digital studio crafting bold experiences for forward-thinking brands since
                         2012.</p>
                     <div class="footer-social mt-3">
-                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
-                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter" class="icon-box icon-box--social"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Dribbble" class="icon-box icon-box--social"><i class="fa-brands fa-dribbble"></i></a>
+                        <a href="#" aria-label="GitHub" class="icon-box icon-box--social"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="icon-box icon-box--social"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram" class="icon-box icon-box--social"><i class="fa-brands fa-instagram"></i></a>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
@@ -1721,7 +1569,7 @@
                         news — no spam, ever.</p>
                     <form id="newsletterForm" style="display:flex; gap:0.5rem;">
                         <input type="email" class="form-control" placeholder="your@email.com" style="flex:1;" required>
-                        <button type="submit" class="btn-nav" style="white-space:nowrap;">Subscribe</button>
+                        <button type="submit" class="btn-accent btn-accent--sm" style="white-space:nowrap;">Subscribe</button>
                     </form>
                 </div>
             </div>
@@ -1743,29 +1591,23 @@
 
     <!-- Toast -->
     <div class="custom-toast" id="customToast">
-        <div class="toast-icon"><i class="fa-solid fa-check"></i></div>
+        <div class="toast-icon icon-box icon-box--sm"><i class="fa-solid fa-check"></i></div>
         <div class="toast-text" id="toastText">Message sent successfully!</div>
     </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Shared Utilities -->
+    <script src="js/utilities.js"></script>
 
     <script>
-        // ── Navbar scroll effect ──
+        // ── Scroll-based class toggles (uses shared scrollClassToggle) ──
         const nav = document.getElementById('mainNav');
         const backToTop = document.getElementById('backToTop');
 
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-            if (window.scrollY > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
+            scrollClassToggle(nav, 'scrolled', 60);
+            scrollClassToggle(backToTop, 'visible', 500);
         });
 
         backToTop.addEventListener('click', () => {
@@ -1801,43 +1643,32 @@
             });
         });
 
-        // ── Scroll reveal (IntersectionObserver) ──
-        const reveals = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        // ── Scroll reveal (uses shared observeOnce) ──
+        observeOnce(
+            document.querySelectorAll('.reveal'),
+            (el) => el.classList.add('visible'),
+            { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+        );
 
-        reveals.forEach(el => revealObserver.observe(el));
-
-        // ── Counter animation ──
-        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.dataset.target);
-                    const suffix = el.querySelector('span') ? el.querySelector('span').textContent : '';
-                    let current = 0;
-                    const step = Math.max(1, Math.floor(target / 60));
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) {
-                            current = target;
-                            clearInterval(timer);
-                        }
-                        el.innerHTML = current + '<span>' + suffix + '</span>';
-                    }, 25);
-                    counterObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        statNumbers.forEach(el => counterObserver.observe(el));
+        // ── Counter animation (uses shared observeOnce) ──
+        observeOnce(
+            document.querySelectorAll('.stat-number[data-target]'),
+            (el) => {
+                const target = parseInt(el.dataset.target);
+                const suffix = el.querySelector('span') ? el.querySelector('span').textContent : '';
+                let current = 0;
+                const step = Math.max(1, Math.floor(target / 60));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.innerHTML = current + '<span>' + suffix + '</span>';
+                }, 25);
+            },
+            { threshold: 0.5 }
+        );
 
         // ── Portfolio filter ──
         const filterBtns = document.querySelectorAll('.filter-btn');
@@ -1869,73 +1700,47 @@
             });
         });
 
-        // ── Toast notification ──
-        function showToast(message) {
-            const toast = document.getElementById('customToast');
-            const toastText = document.getElementById('toastText');
-            toastText.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3500);
-        }
-
-        // ── Contact form ──
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('nameInput').value.trim();
-            const email = document.getElementById('emailInput').value.trim();
-            const message = document.getElementById('messageInput').value.trim();
-
-            if (!name) {
-                showToast('Please enter your name.');
-                return;
+        // ── Contact form (uses shared handleFormSubmit + isValidEmail) ──
+        handleFormSubmit('contactForm', [
+            {
+                validate: (form) => form.querySelector('#nameInput').value.trim() !== '',
+                message: 'Please enter your name.'
+            },
+            {
+                validate: (form) => isValidEmail(form.querySelector('#emailInput').value.trim()),
+                message: 'Please enter a valid email address.'
+            },
+            {
+                validate: (form) => form.querySelector('#messageInput').value.trim() !== '',
+                message: 'Please describe your project.'
             }
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                showToast('Please enter a valid email address.');
-                return;
-            }
-            if (!message) {
-                showToast('Please describe your project.');
-                return;
-            }
+        ], 'Message sent successfully! We\'ll be in touch soon.');
 
-            showToast('Message sent successfully! We\'ll be in touch soon.');
-            e.target.reset();
-        });
-
-        // ── Newsletter form ──
-        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const emailInput = e.target.querySelector('input[type="email"]');
-            if (!emailInput.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
-                showToast('Please enter a valid email address.');
-                return;
+        // ── Newsletter form (uses shared handleFormSubmit + isValidEmail) ──
+        handleFormSubmit('newsletterForm', [
+            {
+                validate: (form) => isValidEmail(form.querySelector('input[type="email"]').value.trim()),
+                message: 'Please enter a valid email address.'
             }
-            showToast('Subscribed! Welcome to the Voltra newsletter.');
-            e.target.reset();
-        });
+        ], 'Subscribed! Welcome to the Voltra newsletter.');
 
-        // ── Mouse parallax on hero blobs ──
+        // ── Mouse parallax on hero blobs (uses shared getRelativeMousePos) ──
         const heroSection = document.querySelector('.hero');
         const blobs = document.querySelectorAll('.blob');
 
         heroSection.addEventListener('mousemove', (e) => {
-            const rect = heroSection.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-
+            const { x, y } = getRelativeMousePos(e, heroSection);
             blobs.forEach((blob, i) => {
                 const factor = (i + 1) * 15;
                 blob.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
             });
         });
 
-        // ── Tilt effect on hero card ──
+        // ── Tilt effect on hero card (uses shared getRelativeMousePos) ──
         const heroCard = document.querySelector('.hero-card-main');
         if (heroCard) {
             heroCard.addEventListener('mousemove', (e) => {
-                const rect = heroCard.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const { x, y } = getRelativeMousePos(e, heroCard);
                 heroCard.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
             });
             heroCard.addEventListener('mouseleave', () => {
