@@ -1752,199 +1752,365 @@
 
     <script>
         // ── Navbar scroll effect ──
-        const nav = document.getElementById('mainNav');
-        const backToTop = document.getElementById('backToTop');
+        try {
+            const nav = document.getElementById('mainNav');
+            const backToTop = document.getElementById('backToTop');
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
+            if (!nav) {
+                console.warn('Navbar element #mainNav not found — scroll effect disabled.');
             }
-            if (window.scrollY > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
+            if (!backToTop) {
+                console.warn('Back-to-top button #backToTop not found.');
             }
-        });
 
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+            if (nav || backToTop) {
+                window.addEventListener('scroll', () => {
+                    if (nav) {
+                        nav.classList.toggle('scrolled', window.scrollY > 60);
+                    }
+                    if (backToTop) {
+                        backToTop.classList.toggle('visible', window.scrollY > 500);
+                    }
+                });
+            }
+
+            if (backToTop) {
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        } catch (err) {
+            console.error('Navbar scroll setup failed:', err);
+        }
 
         // ── Active nav link on scroll ──
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
+        try {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120;
-                if (window.scrollY >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
-            });
-        });
+            if (sections.length && navLinks.length) {
+                window.addEventListener('scroll', () => {
+                    let current = '';
+                    sections.forEach(section => {
+                        const id = section.getAttribute('id');
+                        if (id && window.scrollY >= section.offsetTop - 120) {
+                            current = id;
+                        }
+                    });
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (current && link.getAttribute('href') === '#' + current) {
+                            link.classList.add('active');
+                        }
+                    });
+                });
+            }
+        } catch (err) {
+            console.error('Active nav link setup failed:', err);
+        }
 
         // ── Close mobile nav on link click ──
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                const collapse = document.getElementById('navContent');
-                const bsCollapse = bootstrap.Collapse.getInstance(collapse);
-                if (bsCollapse) bsCollapse.hide();
-            });
-        });
-
-        // ── Scroll reveal (IntersectionObserver) ──
-        const reveals = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-        reveals.forEach(el => revealObserver.observe(el));
-
-        // ── Counter animation ──
-        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.dataset.target);
-                    const suffix = el.querySelector('span') ? el.querySelector('span').textContent : '';
-                    let current = 0;
-                    const step = Math.max(1, Math.floor(target / 60));
-                    const timer = setInterval(() => {
-                        current += step;
-                        if (current >= target) {
-                            current = target;
-                            clearInterval(timer);
-                        }
-                        el.innerHTML = current + '<span>' + suffix + '</span>';
-                    }, 25);
-                    counterObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        statNumbers.forEach(el => counterObserver.observe(el));
-
-        // ── Portfolio filter ──
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-
-                portfolioItems.forEach(item => {
-                    if (filter === 'all' || item.dataset.category === filter) {
-                        item.style.display = '';
-                        item.style.opacity = '0';
-                        item.style.transform = 'scale(0.95)';
-                        requestAnimationFrame(() => {
-                            item.style.transition = 'all 0.4s ease';
-                            item.style.opacity = '1';
-                            item.style.transform = 'scale(1)';
-                        });
-                    } else {
-                        item.style.transition = 'all 0.3s ease';
-                        item.style.opacity = '0';
-                        item.style.transform = 'scale(0.95)';
-                        setTimeout(() => { item.style.display = 'none'; }, 300);
+        try {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const collapse = document.getElementById('navContent');
+                    if (!collapse) return;
+                    try {
+                        const bsCollapse = bootstrap.Collapse.getInstance(collapse);
+                        if (bsCollapse) bsCollapse.hide();
+                    } catch (err) {
+                        console.error('Failed to close mobile nav:', err);
                     }
                 });
             });
-        });
+        } catch (err) {
+            console.error('Mobile nav close setup failed:', err);
+        }
+
+        // ── Scroll reveal (IntersectionObserver) ──
+        try {
+            const reveals = document.querySelectorAll('.reveal');
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn('IntersectionObserver not supported — revealing all elements immediately.');
+                reveals.forEach(el => el.classList.add('visible'));
+            } else {
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+                reveals.forEach(el => revealObserver.observe(el));
+            }
+        } catch (err) {
+            console.error('Scroll reveal setup failed:', err);
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        }
+
+        // ── Counter animation ──
+        try {
+            const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn('IntersectionObserver not supported — displaying final counter values.');
+                statNumbers.forEach(el => {
+                    const target = parseInt(el.dataset.target, 10);
+                    if (!isNaN(target)) {
+                        const suffix = el.querySelector('span') ? el.querySelector('span').textContent : '';
+                        el.innerHTML = target + '<span>' + suffix + '</span>';
+                    }
+                });
+            } else {
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const target = parseInt(el.dataset.target, 10);
+                            if (isNaN(target) || target <= 0) {
+                                console.warn('Invalid data-target on counter element:', el.dataset.target);
+                                counterObserver.unobserve(el);
+                                return;
+                            }
+                            const suffix = el.querySelector('span') ? el.querySelector('span').textContent : '';
+                            let current = 0;
+                            const step = Math.max(1, Math.floor(target / 60));
+                            const timer = setInterval(() => {
+                                current += step;
+                                if (current >= target) {
+                                    current = target;
+                                    clearInterval(timer);
+                                }
+                                el.innerHTML = current + '<span>' + suffix + '</span>';
+                            }, 25);
+                            counterObserver.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                statNumbers.forEach(el => counterObserver.observe(el));
+            }
+        } catch (err) {
+            console.error('Counter animation setup failed:', err);
+        }
+
+        // ── Portfolio filter ──
+        try {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.dataset.filter;
+                    if (!filter) {
+                        console.warn('Filter button missing data-filter attribute.');
+                        return;
+                    }
+
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.style.display = '';
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.95)';
+                            requestAnimationFrame(() => {
+                                item.style.transition = 'all 0.4s ease';
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            });
+                        } else {
+                            item.style.transition = 'all 0.3s ease';
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.95)';
+                            setTimeout(() => { item.style.display = 'none'; }, 300);
+                        }
+                    });
+                });
+            });
+        } catch (err) {
+            console.error('Portfolio filter setup failed:', err);
+        }
 
         // ── Toast notification ──
-        function showToast(message) {
+        function showToast(message, isError) {
             const toast = document.getElementById('customToast');
             const toastText = document.getElementById('toastText');
+            if (!toast || !toastText) {
+                console.error('Toast elements not found. Message was:', message);
+                return;
+            }
             toastText.textContent = message;
+            if (isError) {
+                toast.style.borderColor = '#ff3560';
+            } else {
+                toast.style.borderColor = '';
+            }
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3500);
         }
 
         // ── Contact form ──
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('nameInput').value.trim();
-            const email = document.getElementById('emailInput').value.trim();
-            const message = document.getElementById('messageInput').value.trim();
+        try {
+            const contactForm = document.getElementById('contactForm');
+            if (!contactForm) {
+                console.warn('Contact form #contactForm not found.');
+            } else {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nameEl = document.getElementById('nameInput');
+                    const emailEl = document.getElementById('emailInput');
+                    const messageEl = document.getElementById('messageInput');
 
-            if (!name) {
-                showToast('Please enter your name.');
-                return;
-            }
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                showToast('Please enter a valid email address.');
-                return;
-            }
-            if (!message) {
-                showToast('Please describe your project.');
-                return;
-            }
+                    if (!nameEl || !emailEl || !messageEl) {
+                        console.error('Contact form inputs missing:', {
+                            name: !!nameEl, email: !!emailEl, message: !!messageEl
+                        });
+                        showToast('Form error — please refresh and try again.', true);
+                        return;
+                    }
 
-            showToast('Message sent successfully! We\'ll be in touch soon.');
-            e.target.reset();
-        });
+                    const name = nameEl.value.trim();
+                    const email = emailEl.value.trim();
+                    const message = messageEl.value.trim();
+
+                    if (!name) {
+                        showToast('Please enter your name.', true);
+                        return;
+                    }
+                    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        showToast('Please enter a valid email address.', true);
+                        return;
+                    }
+                    if (!message) {
+                        showToast('Please describe your project.', true);
+                        return;
+                    }
+
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = 'Sending… <i class="fa-solid fa-spinner fa-spin"></i>';
+                    }
+
+                    // Simulate async submission — replace with real API call
+                    setTimeout(() => {
+                        try {
+                            showToast('Message sent successfully! We\'ll be in touch soon.');
+                            e.target.reset();
+                        } catch (err) {
+                            console.error('Contact form post-submit failed:', err);
+                            showToast('Something went wrong. Please try again.', true);
+                        } finally {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+                            }
+                        }
+                    }, 600);
+                });
+            }
+        } catch (err) {
+            console.error('Contact form setup failed:', err);
+        }
 
         // ── Newsletter form ──
-        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const emailInput = e.target.querySelector('input[type="email"]');
-            if (!emailInput.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
-                showToast('Please enter a valid email address.');
-                return;
+        try {
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (!newsletterForm) {
+                console.warn('Newsletter form #newsletterForm not found.');
+            } else {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const emailInput = e.target.querySelector('input[type="email"]');
+                    if (!emailInput) {
+                        console.error('Newsletter email input not found.');
+                        showToast('Form error — please refresh and try again.', true);
+                        return;
+                    }
+                    if (!emailInput.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+                        showToast('Please enter a valid email address.', true);
+                        return;
+                    }
+
+                    const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Subscribing…';
+                    }
+
+                    // Simulate async submission — replace with real API call
+                    setTimeout(() => {
+                        try {
+                            showToast('Subscribed! Welcome to the Voltra newsletter.');
+                            e.target.reset();
+                        } catch (err) {
+                            console.error('Newsletter form post-submit failed:', err);
+                            showToast('Something went wrong. Please try again.', true);
+                        } finally {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.textContent = 'Subscribe';
+                            }
+                        }
+                    }, 600);
+                });
             }
-            showToast('Subscribed! Welcome to the Voltra newsletter.');
-            e.target.reset();
-        });
+        } catch (err) {
+            console.error('Newsletter form setup failed:', err);
+        }
 
         // ── Mouse parallax on hero blobs ──
-        const heroSection = document.querySelector('.hero');
-        const blobs = document.querySelectorAll('.blob');
+        try {
+            const heroSection = document.querySelector('.hero');
+            const blobs = document.querySelectorAll('.blob');
 
-        heroSection.addEventListener('mousemove', (e) => {
-            const rect = heroSection.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            if (!heroSection) {
+                console.warn('Hero section .hero not found — parallax disabled.');
+            } else if (blobs.length === 0) {
+                console.warn('No .blob elements found — parallax disabled.');
+            } else {
+                heroSection.addEventListener('mousemove', (e) => {
+                    const rect = heroSection.getBoundingClientRect();
+                    const width = rect.width || 1;
+                    const height = rect.height || 1;
+                    const x = (e.clientX - rect.left) / width - 0.5;
+                    const y = (e.clientY - rect.top) / height - 0.5;
 
-            blobs.forEach((blob, i) => {
-                const factor = (i + 1) * 15;
-                blob.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
-            });
-        });
+                    blobs.forEach((blob, i) => {
+                        const factor = (i + 1) * 15;
+                        blob.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+                    });
+                });
+            }
+        } catch (err) {
+            console.error('Hero parallax setup failed:', err);
+        }
 
         // ── Tilt effect on hero card ──
-        const heroCard = document.querySelector('.hero-card-main');
-        if (heroCard) {
-            heroCard.addEventListener('mousemove', (e) => {
-                const rect = heroCard.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                heroCard.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-            });
-            heroCard.addEventListener('mouseleave', () => {
-                heroCard.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
-                heroCard.style.transition = 'transform 0.5s ease';
-            });
-            heroCard.addEventListener('mouseenter', () => {
-                heroCard.style.transition = 'none';
-            });
+        try {
+            const heroCard = document.querySelector('.hero-card-main');
+            if (heroCard) {
+                heroCard.addEventListener('mousemove', (e) => {
+                    const rect = heroCard.getBoundingClientRect();
+                    const width = rect.width || 1;
+                    const height = rect.height || 1;
+                    const x = (e.clientX - rect.left) / width - 0.5;
+                    const y = (e.clientY - rect.top) / height - 0.5;
+                    heroCard.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+                });
+                heroCard.addEventListener('mouseleave', () => {
+                    heroCard.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+                    heroCard.style.transition = 'transform 0.5s ease';
+                });
+                heroCard.addEventListener('mouseenter', () => {
+                    heroCard.style.transition = 'none';
+                });
+            }
+        } catch (err) {
+            console.error('Hero card tilt setup failed:', err);
         }
     </script>
 </body>
