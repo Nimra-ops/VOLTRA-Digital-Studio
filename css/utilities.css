@@ -1,0 +1,224 @@
+/* ══════════════════════════════════════════════════════════
+   VOLTRA Shared Utilities
+   Consolidated from repeated patterns across the codebase.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Base Card ──
+   Shared by: .service-card, .testimonial-card, .cta-card, .hero-card
+   Usage: apply .card-base for the common dark-card surface style
+*/
+.card-base {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.card-base--hoverable {
+    transition: all 0.4s ease;
+}
+
+.card-base--hoverable:hover {
+    border-color: rgba(255, 107, 53, 0.3);
+    transform: translateY(-4px);
+}
+
+/* ── Icon Box ──
+   Shared by: .service-icon, .contact-info-icon, .toast-icon, .footer-social a
+   Usage: apply .icon-box + size modifier
+*/
+.icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.icon-box--sm {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+}
+
+.icon-box--md {
+    width: 42px;
+    height: 42px;
+    font-size: 0.9rem;
+}
+
+.icon-box--lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    font-size: 1.3rem;
+}
+
+.icon-box--social {
+    width: 38px;
+    height: 38px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.icon-box--social:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* ── Accent Button (filled) ──
+   Shared by: .btn-nav, .btn-primary-custom
+   Usage: apply .btn-accent + optional size modifier
+*/
+.btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.btn-accent:hover {
+    background: #e85a28;
+    color: #fff;
+    box-shadow: 0 0 25px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+.btn-accent--sm {
+    font-size: 0.85rem;
+    padding: 0.55rem 1.5rem;
+}
+
+.btn-accent--md {
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+}
+
+.btn-accent--md:hover {
+    box-shadow: 0 0 35px var(--accent-glow);
+    transform: translateY(-3px);
+}
+
+.btn-accent--lg {
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+}
+
+/* ── Outline Button ──
+   Shared by: .btn-outline-custom
+   Usage: apply .btn-outline
+*/
+.btn-outline {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* ── Section Header ──
+   Shared by: every section header group
+   Usage: .section-label, .section-title, .section-desc
+*/
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+}
+
+.section-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+}
+
+/* ── Hover Lift ──
+   Shared animation: translateY on hover
+   Usage: .hover-lift-sm (4px), .hover-lift-md (8px)
+*/
+.hover-lift-sm {
+    transition: all 0.3s ease;
+}
+
+.hover-lift-sm:hover {
+    transform: translateY(-4px);
+}
+
+.hover-lift-md {
+    transition: all 0.4s ease;
+}
+
+.hover-lift-md:hover {
+    transform: translateY(-8px);
+}
+
+/* ── Scroll Reveal ──
+   Used with IntersectionObserver via JS utility
+*/
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Flex Center ──
+   Short utility for centered flex containers
+*/
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
